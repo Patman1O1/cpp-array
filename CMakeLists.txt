@@ -1,6 +1,6 @@
 # ── Information ──────────────────────────────────────────────────────────────
 cmake_minimum_required(VERSION 4.3.0)
-project("cpp_array"
+project("array"
         VERSION 0.1.0
         DESCRIPTION ""
         LANGUAGES CXX
@@ -68,50 +68,50 @@ if(NOT CMAKE_SKIP_INSTALL_RULES)
 endif()
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Target: cpp_array_headers
-# Alias: collections::cpp_array_headers
+# Target: array_headers
+# Alias: collections::array_headers
 # Type: Interface Library
 # ───────────────────────────────────────────────────────────────────────────── 
 # Target definition
-add_library(cpp_array_headers INTERFACE)
+add_library(array_headers INTERFACE)
 
 # Target alias
-add_library(collections::cpp_array_headers 
+add_library(collections::array_headers 
     ALIAS
-        cpp_array_headers
+        array_headers
 )
 
 # Target headers
-target_include_directories(cpp_array_headers
+target_include_directories(array_headers
     INTERFACE
         $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
         $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
 
 # ─────────────────────────────────────────────────────────────────────────────
-# Target: cpp_array
-# Alias: collections::cpp_array
+# Target: array
+# Alias: collections::array
 # Type: Interface Library
-# Dependencies: collections::cpp_array_headers
+# Dependencies: collections::array_headers
 # ─────────────────────────────────────────────────────────────────────────────
 # Target definition
-add_library(cpp_array INTERFACE)
+add_library(array INTERFACE)
 
 # Target alias
-add_library(collections::cpp_array
+add_library(collections::array
     ALIAS
-        cpp_array
+        array
 )
 
 # Target dependencies
-target_link_libraries(cpp_array
+target_link_libraries(array
     INTERFACE
-        collections::cpp_array_headers
+        collections::array_headers
 )
 
 # Target properties
-set_target_properties(cpp_array PROPERTIES
-        OUTPUT_NAME cpp_array
+set_target_properties(array PROPERTIES
+        OUTPUT_NAME array
         VERSION ${PROJECT_VERSION}
         SOVERSION ${PROJECT_VERSION_MAJOR}
         CXX_VISIBILITY_PRESET hidden
@@ -119,12 +119,12 @@ set_target_properties(cpp_array PROPERTIES
 )
 
 if(NOT CMAKE_SKIP_INSTALL_RULES)
-    # Install cpp_array
-    install(TARGETS cpp_array
-            RUNTIME COMPONENT cpp_array
-            LIBRARY COMPONENT cpp_array
-            NAMELINK_COMPONENT cpp_array
-            ARCHIVE COMPONENT cpp_array
+    # Install array
+    install(TARGETS array
+            RUNTIME COMPONENT array
+            LIBRARY COMPONENT array
+            NAMELINK_COMPONENT array
+            ARCHIVE COMPONENT array
             INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 endif()
 
